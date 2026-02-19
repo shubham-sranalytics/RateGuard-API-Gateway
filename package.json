@@ -1,0 +1,33 @@
+{
+  "name": "rateguard-api-gateway",
+  "version": "1.0.0",
+  "description": "A distributed rate limiter middleware that protects APIs from abusive traffic using Token Bucket algorithm with Redis-backed atomic counters and sliding window rate tracking.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "npx ts-node src/server.ts",
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "test:watch": "jest --watch",
+    "loadtest": "npx ts-node tests/loadTest.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "async-mutex": "^0.5.0",
+    "express": "^5.2.1",
+    "ioredis": "^5.9.3"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.3.0",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.6",
+    "typescript": "^5.9.3"
+  }
+}
