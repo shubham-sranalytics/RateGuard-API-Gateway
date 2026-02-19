@@ -10,7 +10,9 @@ app.use("/api/data", createRateLimiter({
     algorithm: "token-bucket",
     capacity: 100,
     refillRate: 10,
-    store: "memory",
+    store: "redis",
+    redisUrl: process.env.REDIS_URL || "redis://localhost:6379",
+    keyPrefix: "rl:data:",
 }));
 
 app.use("/api/auth", createRateLimiter({

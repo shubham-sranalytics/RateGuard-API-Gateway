@@ -17,6 +17,7 @@ export type AlgorithmConfig = TokenBucketConfig | SlidingWindowConfig;
 export type RateLimitConfig = AlgorithmConfig & {
     store: "redis" | "memory";
     redisUrl?: string;
+    keyPrefix?: string;
     keyGenerator?: (req: Request) => string;
 };
 

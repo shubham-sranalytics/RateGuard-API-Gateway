@@ -45,11 +45,23 @@ export class RedisStore implements RateLimitStore {
     }
 
     async disconnect(): Promise<void> {
-        await this.client.quit();
+        if (this.connected) {
+            await this.client.quit();
+        } else {
+            this.client.disconnect();
+        }
         this.connected = false;
     }
 
     isConnected(): boolean {
         return this.connected;
+    }
+
+    getClient(): Redis {
+        return this.client;
+    }
+
+    onEvent(event: string, callback: () => void): void {
+        this.client.on(event, callback);
     }
 }
