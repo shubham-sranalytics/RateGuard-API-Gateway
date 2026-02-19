@@ -7,7 +7,7 @@ const config: Config = {
     testMatch: ["**/*.test.ts"],
     collectCoverageFrom: ["src/**/*.ts", "!src/server.ts"],
     coverageDirectory: "coverage",
-    coverageThresholds: {
+    coverageThreshold: {
         global: {
             branches: 80,
             functions: 80,

@@ -72,4 +72,26 @@ describe("TokenBucket", () => {
         const result = bucket.consume("user1", now);
         expect(result.resetTime).toBeGreaterThan(now);
     });
+
+    test("getState returns state for existing key", () => {
+        const now = Date.now();
+        bucket.consume("user1", now);
+        const state = bucket.getState("user1");
+        expect(state).not.toBeNull();
+        expect(state!.tokens).toBe(9);
+        expect(state!.lastRefillTime).toBe(now);
+    });
+
+    test("getState returns null for non-existent key", () => {
+        const state = bucket.getState("missing");
+        expect(state).toBeNull();
+    });
+
+    test("reset removes key state", () => {
+        const now = Date.now();
+        bucket.consume("user1", now);
+        expect(bucket.getState("user1")).not.toBeNull();
+        bucket.reset("user1");
+        expect(bucket.getState("user1")).toBeNull();
+    });
 });

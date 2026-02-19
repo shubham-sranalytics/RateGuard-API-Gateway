@@ -51,4 +51,22 @@ describe("RedisStore", () => {
     test("reports connection status", () => {
         expect(store.isConnected()).toBe(true);
     });
+
+    test("reports disconnected after disconnect", async () => {
+        const tempStore = new RedisStore("redis://localhost:6379");
+        // Wait a moment for the connection to establish
+        await new Promise((resolve) => setTimeout(resolve, 200));
+        expect(tempStore.isConnected()).toBe(true);
+        await tempStore.disconnect();
+        expect(tempStore.isConnected()).toBe(false);
+    });
+
+    test("handles multiple keys independently", async () => {
+        await store.set("test:key1", "value1", 60);
+        await store.set("test:key2", "value2", 60);
+        const result1 = await store.get("test:key1");
+        const result2 = await store.get("test:key2");
+        expect(result1).toBe("value1");
+        expect(result2).toBe("value2");
+    });
 });
